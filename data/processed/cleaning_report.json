@@ -1,0 +1,96 @@
+{
+  "columbia_speed_dating": {
+    "available": true,
+    "raw_shape": [
+      8378,
+      195
+    ],
+    "clean_shape": [
+      8037,
+      21
+    ],
+    "columns_dropped": 174,
+    "columns_kept": [
+      "iid",
+      "pid",
+      "wave",
+      "match",
+      "dec",
+      "attr",
+      "sinc",
+      "intel",
+      "fun",
+      "amb",
+      "shar",
+      "like",
+      "prob",
+      "int_corr",
+      "attr_o",
+      "sinc_o",
+      "fun_o",
+      "amb_o",
+      "shar_o",
+      "like_o",
+      "prob_o"
+    ],
+    "rows_dropped_missing_core": 341,
+    "missing_pid_rows": 10,
+    "duplicate_pairs_removed": 0,
+    "rating_cells_clipped_to_0_10": 2,
+    "preserved_missing_pct_for_train_imputer": {
+      "intel": 0.93,
+      "fun": 1.39,
+      "amb": 5.67,
+      "shar": 10.0,
+      "prob": 1.0,
+      "int_corr": 1.74,
+      "attr_o": 0.85,
+      "sinc_o": 1.77,
+      "fun_o": 2.66,
+      "amb_o": 7.04,
+      "shar_o": 11.36,
+      "like_o": 1.31,
+      "prob_o": 2.13
+    },
+    "output_file": "data/processed/columbia_clean.csv"
+  },
+  "stanford_hcmst": {
+    "available": true,
+    "raw_shape": [
+      4002,
+      387
+    ],
+    "clean_shape": [
+      2544,
+      10
+    ],
+    "columns_dropped": 377,
+    "columns_kept": [
+      "caseid_new",
+      "followup_days",
+      "event_ended",
+      "relationship_quality",
+      "how_long_relationship",
+      "married",
+      "coresident",
+      "met_online",
+      "same_party",
+      "same_religion"
+    ],
+    "dropped_unpartnered_rows": 1030,
+    "dropped_partner_deceased_rows": 59,
+    "dropped_no_followup_rows": 369,
+    "refusal_minus1_recoded_to_nan": {
+      "q12": 11,
+      "q7b": 7
+    },
+    "dropped_parental_approval_reason": "28.1% missing among partnered couples; near-zero hazard signal",
+    "preserved_missing_pct_for_train_imputer": {
+      "coresident": 0.04,
+      "met_online": 2.24,
+      "same_party": 0.28,
+      "same_religion": 0.55
+    },
+    "output_file": "data/processed/hcmst_clean.csv"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F3EE" />
+  <title>DateLens — Personal Dating Intelligence &amp; Journal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23DBCDF0'/%3E%3Cstop offset='50%25' stop-color='%23C6DEF1'/%3E%3Cstop offset='100%25' stop-color='%23C9E4DE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%2327252F'%3EDL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="privacyBanner" class="privacy-banner-bar hidden">
+    Screen Hidden for Privacy — press <span class="mono">Esc</span> or tap "Show Screen" to view
+  </div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn" title="DateLens Home">
+        <div class="brand-mark">DL</div>
+        <div class="brand-text">
+          <strong>DateLens</strong>
+          <span>Your Private Dating Journal</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks"></nav>
+
+      <div class="header-actions" id="headerActions">
+        <button type="button" class="btn btn-ghost btn-sm" id="privacyBlurBtn" title="Shortcut: Esc">
+          Hide Screen (Esc)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainView">
+    <div class="card">Loading DateLens…</div>
+  </main>
+
+  <div id="modalRoot" class="hidden"></div>
+  <div id="toastRoot" class="hidden"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

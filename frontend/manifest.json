@@ -1,0 +1,10 @@
+{
+  "name": "DateLens — Personal Dating Intelligence & Journal",
+  "short_name": "DateLens",
+  "description": "Private, personalized ML companion for mindful dating reflection, behavioral flags, and relationship sustainability.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
+  "icons": []
+}

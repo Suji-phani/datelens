@@ -1,0 +1,335 @@
+{
+  "model_version": "1.1.0",
+  "dataset": {
+    "n_train": 2560,
+    "n_test": 640,
+    "n_features": 16,
+    "positive_health_rate_test": 0.2781,
+    "methodology": "A+B Layered Hybrid: 35% real Columbia Speed Dating trait vectors + Stanford HCMST quality hazard anchor + simulated multi-date trajectory dynamics (pre-launch)"
+  },
+  "real_benchmarks": {
+    "stanford_hcmst": {
+      "available": true,
+      "dataset_name": "Stanford How Couples Meet and Stay Together (HCMST Waves 1\u20133, Rosenfeld et al.)",
+      "file": "data/processed/hcmst_clean.csv",
+      "raw_shape": [
+        4002,
+        387
+      ],
+      "clean_shape": [
+        2544,
+        10
+      ],
+      "split_strategy": "Stratified 75/25 split + train-only SimpleImputer/StandardScaler (parental_approval dropped)",
+      "n_couples_followed": 2544,
+      "n_breakups": 354,
+      "all_couples_c_index": 0.8864,
+      "unmarried_cohort": {
+        "n_couples": 905,
+        "n_breakups": 306,
+        "c_index": 0.7739,
+        "km_survival_1y": 0.7619,
+        "km_survival_2y": 0.6448
+      },
+      "early_dating_cohort_under_2y": {
+        "n_couples": 282,
+        "n_breakups": 158,
+        "km_survival_1y": 0.5939,
+        "km_survival_2y": 0.4085
+      },
+      "cox_hazard_ratios": [
+        {
+          "feature": "relationship_quality",
+          "coef": -0.5518,
+          "hazard_ratio": 0.576
+        },
+        {
+          "feature": "log_prior_years",
+          "coef": -0.5345,
+          "hazard_ratio": 0.586
+        },
+        {
+          "feature": "married",
+          "coef": -0.6917,
+          "hazard_ratio": 0.501
+        },
+        {
+          "feature": "coresident",
+          "coef": -0.3301,
+          "hazard_ratio": 0.719
+        },
+        {
+          "feature": "met_online",
+          "coef": 0.0283,
+          "hazard_ratio": 1.029
+        },
+        {
+          "feature": "same_party",
+          "coef": -0.0659,
+          "hazard_ratio": 0.936
+        },
+        {
+          "feature": "same_religion",
+          "coef": -0.0639,
+          "hazard_ratio": 0.938
+        }
+      ]
+    },
+    "columbia_speed_dating": {
+      "available": true,
+      "dataset_name": "Columbia Business School Speed Dating Experiment (Fisman et al.)",
+      "file": "data/processed/columbia_clean.csv",
+      "raw_shape": [
+        8378,
+        195
+      ],
+      "clean_shape": [
+        8037,
+        21
+      ],
+      "n_interactions": 8037,
+      "n_unique_participants": 550,
+      "n_waves": 21,
+      "split_strategy": "GroupShuffleSplit by event wave (zero dyadic person leakage) + train-only SimpleImputer/StandardScaler",
+      "mutual_match_task": {
+        "n_train": 6318,
+        "n_test": 1719,
+        "n_features": 19,
+        "positive_rate": 0.1594,
+        "roc_auc": 0.8484,
+        "pr_auc": 0.5309,
+        "brier_score": 0.1021,
+        "ece": 0.0274,
+        "top_drivers": [
+          {
+            "feature": "attr",
+            "lr_coef": 0.4043
+          },
+          {
+            "feature": "attr_o",
+            "lr_coef": 0.3983
+          },
+          {
+            "feature": "mutual_like",
+            "lr_coef": 0.3727
+          },
+          {
+            "feature": "reciprocity_gap",
+            "lr_coef": -0.3415
+          },
+          {
+            "feature": "fun_o",
+            "lr_coef": 0.2929
+          },
+          {
+            "feature": "prob_o",
+            "lr_coef": 0.2889
+          }
+        ]
+      },
+      "self_decision_task": {
+        "n_train": 6318,
+        "n_test": 1719,
+        "n_features": 9,
+        "positive_rate": 0.4328,
+        "roc_auc": 0.8527,
+        "pr_auc": 0.794,
+        "brier_score": 0.1556,
+        "ece": 0.0345,
+        "top_drivers": [
+          {
+            "feature": "like",
+            "lr_coef": 1.0291
+          },
+          {
+            "feature": "attr",
+            "lr_coef": 0.8074
+          },
+          {
+            "feature": "sinc",
+            "lr_coef": -0.363
+          },
+          {
+            "feature": "prob",
+            "lr_coef": 0.3573
+          },
+          {
+            "feature": "amb",
+            "lr_coef": -0.3085
+          },
+          {
+            "feature": "fun",
+            "lr_coef": 0.2579
+          }
+        ]
+      }
+    }
+  },
+  "health_classifier": {
+    "roc_auc": 0.9802,
+    "pr_auc": 0.9559,
+    "brier_score": 0.0524,
+    "log_loss": 0.1729,
+    "ece": 0.0382,
+    "calibration_bins": [
+      {
+        "range": "0\u201310%",
+        "mean_pred": 0.012,
+        "empirical_rate": 0.0056,
+        "count": 356
+      },
+      {
+        "range": "10\u201320%",
+        "mean_pred": 0.1451,
+        "empirical_rate": 0.0645,
+        "count": 31
+      },
+      {
+        "range": "20\u201330%",
+        "mean_pred": 0.2395,
+        "empirical_rate": 0.1379,
+        "count": 29
+      },
+      {
+        "range": "30\u201340%",
+        "mean_pred": 0.3463,
+        "empirical_rate": 0.35,
+        "count": 20
+      },
+      {
+        "range": "40\u201350%",
+        "mean_pred": 0.4456,
+        "empirical_rate": 0.2,
+        "count": 15
+      },
+      {
+        "range": "50\u201360%",
+        "mean_pred": 0.5521,
+        "empirical_rate": 0.25,
+        "count": 12
+      },
+      {
+        "range": "60\u201370%",
+        "mean_pred": 0.65,
+        "empirical_rate": 0.5556,
+        "count": 9
+      },
+      {
+        "range": "70\u201380%",
+        "mean_pred": 0.7493,
+        "empirical_rate": 0.5882,
+        "count": 17
+      },
+      {
+        "range": "80\u201390%",
+        "mean_pred": 0.8613,
+        "empirical_rate": 0.7778,
+        "count": 27
+      },
+      {
+        "range": "90\u2013100%",
+        "mean_pred": 0.9476,
+        "empirical_rate": 0.9758,
+        "count": 124
+      }
+    ]
+  },
+  "survival_model": {
+    "c_index": 0.8469,
+    "event_rate": 0.6953,
+    "brier_90d": 0.1168,
+    "brier_180d": 0.1097,
+    "brier_365d": 0.1024
+  },
+  "holdout_quadrant_distribution": {
+    "pass": 363,
+    "situationship_risk": 79,
+    "potential_match": 176,
+    "proceed_with_caution": 20,
+    "healthy_short_horizon": 2
+  },
+  "global_feature_importance": [
+    {
+      "feature": "mean_safety",
+      "label": "Emotional Safety",
+      "mean_abs_shap": 0.5513
+    },
+    {
+      "feature": "red_flag_rate",
+      "label": "Red Flag Density",
+      "mean_abs_shap": 0.538
+    },
+    {
+      "feature": "mean_energy",
+      "label": "Post-Date Energy",
+      "mean_abs_shap": 0.491
+    },
+    {
+      "feature": "values_alignment",
+      "label": "Core Values & Pace Alignment",
+      "mean_abs_shap": 0.4512
+    },
+    {
+      "feature": "safety_alert_count",
+      "label": "Safety & Boundary Alerts",
+      "mean_abs_shap": 0.4388
+    },
+    {
+      "feature": "mean_consistency",
+      "label": "Follow-Through Consistency",
+      "mean_abs_shap": 0.3569
+    },
+    {
+      "feature": "green_flag_rate",
+      "label": "Green Flag Density",
+      "mean_abs_shap": 0.2508
+    },
+    {
+      "feature": "reciprocity_ratio",
+      "label": "Mutual Effort & Curiosity",
+      "mean_abs_shap": 0.2175
+    },
+    {
+      "feature": "consistency_volatility",
+      "label": "Hot-and-Cold Volatility",
+      "mean_abs_shap": 0.2107
+    },
+    {
+      "feature": "energy_volatility",
+      "label": "Emotional Rollercoaster",
+      "mean_abs_shap": 0.1882
+    }
+  ],
+  "personalization_lift": [
+    {
+      "n_histories": 0,
+      "roc_auc": 0.94,
+      "brier_score": 0.0886,
+      "log_loss": 0.2831
+    },
+    {
+      "n_histories": 2,
+      "roc_auc": 0.9493,
+      "brier_score": 0.0839,
+      "log_loss": 0.2631
+    },
+    {
+      "n_histories": 4,
+      "roc_auc": 0.9583,
+      "brier_score": 0.0751,
+      "log_loss": 0.2371
+    },
+    {
+      "n_histories": 6,
+      "roc_auc": 0.9618,
+      "brier_score": 0.0684,
+      "log_loss": 0.222
+    },
+    {
+      "n_histories": 8,
+      "roc_auc": 0.9681,
+      "brier_score": 0.065,
+      "log_loss": 0.2063
+    }
+  ]
+}
